@@ -1,0 +1,13 @@
+# Xcode / xcodegen
+DerivedData/
+build/
+.DS_Store
+*.xcuserstate
+xcuserdata/
+
+# Generated project (run ./gen.sh to recreate)
+AtelierDesErreurs.xcodeproj/
+
+# Never commit secrets
+*.env
+secrets.*

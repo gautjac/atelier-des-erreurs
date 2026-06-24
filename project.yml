@@ -1,0 +1,78 @@
+name: AtelierDesErreurs
+options:
+  bundleIdPrefix: app.atelier
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  developmentLanguage: fr
+
+# FR-first, with an EN fallback.
+knownRegions:
+  - fr
+  - en
+  - Base
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    GENERATE_INFOPLIST_FILE: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  AtelierDesErreurs:
+    type: application
+    # Native macOS app (AppKit-backed SwiftUI, NOT Catalyst).
+    supportedDestinations: [macOS]
+    deploymentTarget:
+      macOS: "14.0"
+    sources:
+      - path: Sources
+    info:
+      path: Sources/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Atelier des Erreurs
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        CFBundleLocalizations:
+          - fr
+          - en
+        LSApplicationCategoryType: public.app-category.graphics-design
+        LSMinimumSystemVersion: "14.0"
+        NSHumanReadableCopyright: "Atelier des Erreurs — ta première idée était trop prudente."
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.atelier.atelierdeserreurs
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_PREVIEWS: YES
+        # App Sandbox + user-selected file access + network (optional Claude calls).
+        CODE_SIGN_ENTITLEMENTS: Sources/Resources/macOS.entitlements
+        SUPPORTS_MACCATALYST: NO
+
+  AtelierDesErreursTests:
+    type: bundle.unit-test
+    supportedDestinations: [macOS]
+    deploymentTarget:
+      macOS: "14.0"
+    sources:
+      - path: Tests
+    dependencies:
+      - target: AtelierDesErreurs
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.atelier.atelierdeserreurs.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/AtelierDesErreurs.app/Contents/MacOS/AtelierDesErreurs"
+
+schemes:
+  AtelierDesErreurs:
+    build:
+      targets:
+        AtelierDesErreurs: all
+        AtelierDesErreursTests: [test]
+    test:
+      targets:
+        - AtelierDesErreursTests
